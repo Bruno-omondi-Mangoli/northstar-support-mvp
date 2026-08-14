@@ -131,7 +131,7 @@ Copy `.env.example` to `.env` in the `server/` folder:
 
 ```env
 PORT=4000
-CLIENT_ORIGIN=http://localhost:5173
+CLIENT_ORIGIN=https://northstar-support-mvp-dun.vercel.app
 NODE_ENV=development
 
 # Transactional email — Resend (https://resend.com)
@@ -171,27 +171,14 @@ cd server && npm test
 
 ### Backend → Railway
 
-1. Create a new Railway project and connect the `server/` folder
-2. Set environment variables in the Railway dashboard
-3. Railway auto-detects `railway.json` — deploy runs `node server.js`
-
-```bash
-# railway.json is already configured at server/railway.json
-```
+- Live URL: **https://northstar-support-mvp-production.up.railway.app**
+- Railway auto-detects `railway.json` — deploy runs `node server.js`
+- Deploys automatically on every push to `main`
 
 ### Frontend → Vercel
 
-1. Connect the repo to Vercel, set root to `client/`
-2. Build command: `npm run build`  Output: `dist/`
-3. Add environment variable: `VITE_API_BASE=https://your-railway-app.up.railway.app`
-4. Update `vercel.json` proxy routes to point to your Railway URL
-
-```bash
-# vercel.json is at the project root
-```
-
-### CORS
-Update `CLIENT_ORIGIN` on the server to match your Vercel deployment URL.
+- Live URL: **https://northstar-support-mvp-dun.vercel.app**
+- Deploys automatically on every push to `main`
 
 ---
 
