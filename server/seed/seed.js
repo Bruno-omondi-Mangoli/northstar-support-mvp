@@ -144,86 +144,16 @@ const ORDERS = [
 ];
 
 const RETURNS = [
-  {
-    order_number: 'NS1001',
-    product_name: 'Wireless Headphones',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Not Started',
-    refund_status: 'Not Applicable'
-  },
-  {
-    order_number: 'NS1002',
-    product_name: 'Wireless Headphones',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Requested',
-    refund_status: 'Pending'
-  },
-  {
-    order_number: 'NS1003',
-    product_name: 'Northstar Running Shoes',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Item Received',
-    refund_status: 'Processing'
-  },
-  {
-    order_number: 'NS1004',
-    product_name: 'Classic Hoodie - Navy Blue L',
-    return_eligible: 0,
-    return_window_days: 30,
-    return_status: 'Not Eligible',
-    refund_status: 'Not Applicable'
-  },
-  {
-    order_number: 'NS1005',
-    product_name: 'Smart Watch - Silver',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Completed',
-    refund_status: 'Refunded'
-  },
-  {
-    order_number: 'NS1006',
-    product_name: 'Travel Backpack - Black',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Not Started',
-    refund_status: 'Not Applicable'
-  },
-  {
-    order_number: 'NS1007',
-    product_name: 'Northstar Running Shoes',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Not Started',
-    refund_status: 'Not Applicable'
-  },
-  {
-    order_number: 'NS1008',
-    product_name: 'Wireless Headphones',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Requested',
-    refund_status: 'Pending'
-  },
-  {
-    order_number: 'NS1009',
-    product_name: 'Smart Watch - Black',
-    return_eligible: 1,
-    return_window_days: 30,
-    return_status: 'Not Started',
-    refund_status: 'Not Applicable'
-  },
-  {
-    order_number: 'NS1010',
-    product_name: 'Classic Hoodie - Grey M',
-    return_eligible: 0,
-    return_window_days: 30,
-    return_status: 'Not Eligible',
-    refund_status: 'Not Applicable'
-  }
+  { order_number: 'NS1001', product_name: 'Wireless Headphones', return_eligible: 1, return_window_days: 30, return_status: 'Not Started', refund_status: 'Not Applicable' },
+  { order_number: 'NS1002', product_name: 'Wireless Headphones', return_eligible: 1, return_window_days: 30, return_status: 'Requested', refund_status: 'Pending' },
+  { order_number: 'NS1003', product_name: 'Northstar Running Shoes', return_eligible: 1, return_window_days: 30, return_status: 'Item Received', refund_status: 'Processing' },
+  { order_number: 'NS1004', product_name: 'Classic Hoodie - Navy Blue L', return_eligible: 0, return_window_days: 30, return_status: 'Not Eligible', refund_status: 'Not Applicable' },
+  { order_number: 'NS1005', product_name: 'Smart Watch - Silver', return_eligible: 1, return_window_days: 30, return_status: 'Completed', refund_status: 'Refunded' },
+  { order_number: 'NS1006', product_name: 'Travel Backpack - Black', return_eligible: 1, return_window_days: 30, return_status: 'Not Started', refund_status: 'Not Applicable' },
+  { order_number: 'NS1007', product_name: 'Northstar Running Shoes', return_eligible: 1, return_window_days: 30, return_status: 'Not Started', refund_status: 'Not Applicable' },
+  { order_number: 'NS1008', product_name: 'Wireless Headphones', return_eligible: 1, return_window_days: 30, return_status: 'Requested', refund_status: 'Pending' },
+  { order_number: 'NS1009', product_name: 'Smart Watch - Black', return_eligible: 1, return_window_days: 30, return_status: 'Not Started', refund_status: 'Not Applicable' },
+  { order_number: 'NS1010', product_name: 'Classic Hoodie - Grey M', return_eligible: 0, return_window_days: 30, return_status: 'Not Eligible', refund_status: 'Not Applicable' }
 ];
 
 const PRODUCTS = [
@@ -235,12 +165,9 @@ const PRODUCTS = [
 ];
 
 const STOCK = [
-  // Wireless Headphones - no size/color variants
   { product_sku: 'WH-100', size: null, color: 'Black', quantity: 45, status: 'In Stock' },
   { product_sku: 'WH-100', size: null, color: 'White', quantity: 12, status: 'Low Stock' },
   { product_sku: 'WH-100', size: null, color: 'Silver', quantity: 0, status: 'Out of Stock' },
-
-  // Running Shoes - sizes
   { product_sku: 'RS-200', size: '7', color: 'Blue', quantity: 8, status: 'Low Stock' },
   { product_sku: 'RS-200', size: '8', color: 'Blue', quantity: 23, status: 'In Stock' },
   { product_sku: 'RS-200', size: '9', color: 'Blue', quantity: 31, status: 'In Stock' },
@@ -248,8 +175,6 @@ const STOCK = [
   { product_sku: 'RS-200', size: '11', color: 'Blue', quantity: 5, status: 'Low Stock' },
   { product_sku: 'RS-200', size: '8', color: 'Grey', quantity: 19, status: 'In Stock' },
   { product_sku: 'RS-200', size: '9', color: 'Grey', quantity: 28, status: 'In Stock' },
-
-  // Classic Hoodie
   { product_sku: 'CH-300', size: 'S', color: 'Navy Blue', quantity: 15, status: 'In Stock' },
   { product_sku: 'CH-300', size: 'M', color: 'Navy Blue', quantity: 20, status: 'In Stock' },
   { product_sku: 'CH-300', size: 'L', color: 'Navy Blue', quantity: 3, status: 'Low Stock' },
@@ -257,13 +182,9 @@ const STOCK = [
   { product_sku: 'CH-300', size: 'S', color: 'Grey', quantity: 18, status: 'In Stock' },
   { product_sku: 'CH-300', size: 'M', color: 'Grey', quantity: 22, status: 'In Stock' },
   { product_sku: 'CH-300', size: 'L', color: 'Grey', quantity: 14, status: 'In Stock' },
-
-  // Smart Watch
   { product_sku: 'SW-400', size: null, color: 'Black', quantity: 34, status: 'In Stock' },
   { product_sku: 'SW-400', size: null, color: 'Silver', quantity: 6, status: 'Low Stock' },
   { product_sku: 'SW-400', size: null, color: 'Rose Gold', quantity: 0, status: 'Out of Stock' },
-
-  // Travel Backpack
   { product_sku: 'TB-500', size: null, color: 'Black', quantity: 27, status: 'In Stock' },
   { product_sku: 'TB-500', size: null, color: 'Navy', quantity: 11, status: 'In Stock' },
   { product_sku: 'TB-500', size: null, color: 'Olive', quantity: 2, status: 'Low Stock' }
@@ -272,53 +193,48 @@ const STOCK = [
 function seed() {
   console.log('🌱 Starting seed...');
 
-  // Clear existing data
   db.exec('DELETE FROM stock; DELETE FROM returns; DELETE FROM orders; DELETE FROM products;');
   console.log('🗑️  Cleared existing data');
 
   // Seed orders
+  db.exec('BEGIN');
   const insertOrder = db.prepare(`
     INSERT INTO orders (order_number, customer_name, customer_email, product_name, product_sku, quantity, total_amount, status, carrier, tracking_number, estimated_delivery, order_date)
-    VALUES (@order_number, @customer_name, @customer_email, @product_name, @product_sku, @quantity, @total_amount, @status, @carrier, @tracking_number, @estimated_delivery, @order_date)
+    VALUES ($order_number, $customer_name, $customer_email, $product_name, $product_sku, $quantity, $total_amount, $status, $carrier, $tracking_number, $estimated_delivery, $order_date)
   `);
-  const seedOrders = db.transaction((orders) => {
-    for (const o of orders) insertOrder.run(o);
-  });
-  seedOrders(ORDERS);
+  for (const o of ORDERS) insertOrder.run(o);
+  db.exec('COMMIT');
   console.log(`✅ Seeded ${ORDERS.length} orders`);
 
   // Seed products
+  db.exec('BEGIN');
   const insertProduct = db.prepare(`
     INSERT INTO products (name, sku, description, price)
-    VALUES (@name, @sku, @description, @price)
+    VALUES ($name, $sku, $description, $price)
   `);
-  const seedProducts = db.transaction((products) => {
-    for (const p of products) insertProduct.run(p);
-  });
-  seedProducts(PRODUCTS);
+  for (const p of PRODUCTS) insertProduct.run(p);
+  db.exec('COMMIT');
   console.log(`✅ Seeded ${PRODUCTS.length} products`);
 
   // Seed returns
+  db.exec('BEGIN');
   const insertReturn = db.prepare(`
     INSERT INTO returns (order_number, product_name, return_eligible, return_window_days, return_status, refund_status)
-    VALUES (@order_number, @product_name, @return_eligible, @return_window_days, @return_status, @refund_status)
+    VALUES ($order_number, $product_name, $return_eligible, $return_window_days, $return_status, $refund_status)
   `);
-  const seedReturns = db.transaction((returns) => {
-    for (const r of returns) insertReturn.run(r);
-  });
-  seedReturns(RETURNS);
+  for (const r of RETURNS) insertReturn.run(r);
+  db.exec('COMMIT');
   console.log(`✅ Seeded ${RETURNS.length} return records`);
 
-  // Seed stock
+  // Seed stock (needs product_id lookup)
+  db.exec('BEGIN');
   const insertStock = db.prepare(`
     INSERT INTO stock (product_id, size, color, quantity, status)
-    SELECT p.id, @size, @color, @quantity, @status
-    FROM products p WHERE p.sku = @product_sku
+    SELECT p.id, $size, $color, $quantity, $status
+    FROM products p WHERE p.sku = $product_sku
   `);
-  const seedStock = db.transaction((stocks) => {
-    for (const s of stocks) insertStock.run(s);
-  });
-  seedStock(STOCK);
+  for (const s of STOCK) insertStock.run(s);
+  db.exec('COMMIT');
   console.log(`✅ Seeded ${STOCK.length} stock records`);
 
   console.log('🎉 Seed complete!');
