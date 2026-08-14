@@ -1,0 +1,13 @@
+{
+  "name": "northstar-support-mvp",
+  "version": "1.0.0",
+  "description": "Northstar Retail Co. Support Deflection MVP",
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "seed": "cd server && npm run seed",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "test": "cd server && npm test"
+  },
+  "private": true
+}
