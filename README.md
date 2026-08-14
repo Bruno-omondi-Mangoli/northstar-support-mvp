@@ -6,6 +6,7 @@ A customer-facing support portal for Northstar Retail Co. — track orders, mana
 
 ## Quick Start
 
+
 ### Prerequisites
 - [Node.js](https://nodejs.org/) v18 or later  
 - npm v9 or later
@@ -24,6 +25,17 @@ cd server && npm run seed
 ```
 
 ### 3. Start the application
+
+## Troubleshooting
+
+If the application does not start:
+
+1. Make sure Node.js v18 or later is installed.
+2. Make sure npm v9 or later is installed.
+3. Run `npm install` to install dependencies.
+4. Run `npm run dev` to start the development server.
+5. Check the terminal for any error messages.
+
 
 **Terminal 1 — Backend (port 4000):**
 ```bash
@@ -155,7 +167,7 @@ cd server && npm test
 
 ---
 
-## Deployment
+## Deployment of project
 
 ### Backend → Railway
 
