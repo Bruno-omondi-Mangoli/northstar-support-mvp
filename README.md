@@ -155,7 +155,7 @@ cd server && npm test
 
 ---
 
-## Deployment
+## Deployment of project
 
 ### Backend → Railway
 
