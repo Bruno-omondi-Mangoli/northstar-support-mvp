@@ -6,24 +6,24 @@ const RETURN_STATUSES = ['Not Started', 'Requested', 'Item Received', 'Processin
 const REFUND_STATUSES = ['Not Applicable', 'Pending', 'Processing', 'Refunded', 'Rejected']
 
 const RETURN_COLORS = {
-  'Not Started':   'bg-gray-100 text-gray-700',
-  'Requested':     'bg-blue-100 text-blue-800',
-  'Item Received': 'bg-indigo-100 text-indigo-800',
-  'Processing':    'bg-amber-100 text-amber-800',
-  'Completed':     'bg-green-100 text-green-800',
-  'Not Eligible':  'bg-red-100 text-red-800',
+  'Not Started':   'bg-gray-100 text-gray-700 ring-gray-200',
+  'Requested':     'bg-blue-100 text-blue-800 ring-blue-200',
+  'Item Received': 'bg-indigo-100 text-indigo-800 ring-indigo-200',
+  'Processing':    'bg-amber-100 text-amber-800 ring-amber-200',
+  'Completed':     'bg-green-100 text-green-800 ring-green-200',
+  'Not Eligible':  'bg-red-100 text-red-800 ring-red-200',
 }
 const REFUND_COLORS = {
-  'Not Applicable': 'bg-gray-100 text-gray-600',
-  'Pending':        'bg-amber-100 text-amber-800',
-  'Processing':     'bg-blue-100 text-blue-800',
-  'Refunded':       'bg-green-100 text-green-800',
-  'Rejected':       'bg-red-100 text-red-800',
+  'Not Applicable': 'bg-gray-100 text-gray-600 ring-gray-200',
+  'Pending':        'bg-amber-100 text-amber-800 ring-amber-200',
+  'Processing':     'bg-blue-100 text-blue-800 ring-blue-200',
+  'Refunded':       'bg-green-100 text-green-800 ring-green-200',
+  'Rejected':       'bg-red-100 text-red-800 ring-red-200',
 }
 
 function StatusPill({ label, colorMap }) {
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${colorMap[label] || 'bg-gray-100 text-gray-700'}`}>
+    <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ring-1 transition-all duration-200 hover:brightness-95 hover:scale-105 cursor-default select-none ${colorMap[label] || 'bg-gray-100 text-gray-700 ring-gray-200'}`}>
       {label}
     </span>
   )
@@ -120,9 +120,9 @@ export default function AdminPage() {
   if (!authed) {
     return (
       <div className="min-h-screen bg-brand-bg flex items-center justify-center p-4">
-        <div className="card p-8 w-full max-w-sm">
+        <div className="card p-8 w-full max-w-sm hover:shadow-xl transition-shadow duration-300">
           <div className="text-center mb-6">
-            <div className="w-14 h-14 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-3">
+            <div className="w-14 h-14 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-3 hover:scale-110 transition-transform duration-200 cursor-default">
               <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                   d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -143,7 +143,7 @@ export default function AdminPage() {
               className="input-field"
               autoFocus
             />
-            <button type="submit" className="btn-primary w-full">Enter Dashboard</button>
+            <button type="submit" className="btn-primary w-full hover:scale-[1.02] active:scale-[0.98] transition-transform duration-150">Enter Dashboard</button>
           </form>
           <p className="mt-4 text-xs text-center text-gray-400">
             Default token: <code className="bg-gray-100 px-1 rounded">northstar-admin-2026</code>
@@ -162,9 +162,9 @@ export default function AdminPage() {
           <h1 className="text-2xl font-bold text-brand-primary">Returns Admin Dashboard</h1>
           <p className="text-gray-500 text-sm mt-0.5">Manage and update return & refund statuses</p>
         </div>
-        <div className="flex gap-2">
-          <button onClick={load} className="btn-secondary text-sm">↻ Refresh</button>
-          <button onClick={() => setAuthed(false)} className="text-sm text-gray-400 hover:text-gray-600 underline">Sign out</button>
+        <div className="flex gap-2 items-center">
+          <button onClick={load} className="btn-secondary text-sm hover:scale-[1.03] active:scale-[0.97] transition-transform duration-150">↻ Refresh</button>
+          <button onClick={() => setAuthed(false)} className="text-sm text-gray-400 hover:text-red-500 transition-colors duration-200 underline underline-offset-2">Sign out</button>
         </div>
       </div>
 
@@ -178,14 +178,14 @@ export default function AdminPage() {
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
           {[
-            { label: 'Total Orders', value: stats.totalOrders, color: 'text-brand-primary' },
-            { label: 'Active Returns', value: stats.totalReturns, color: 'text-blue-700' },
-            { label: 'Pending Requests', value: stats.pendingReturns, color: 'text-amber-700' },
-            { label: 'Refunds Processing', value: stats.processingRefunds, color: 'text-indigo-700' },
-            { label: 'Completed', value: stats.completedReturns, color: 'text-green-700' },
+            { label: 'Total Orders',       value: stats.totalOrders,       color: 'text-brand-primary', bg: 'group-hover:bg-brand-primary/5' },
+            { label: 'Active Returns',     value: stats.totalReturns,      color: 'text-blue-700',      bg: 'group-hover:bg-blue-50' },
+            { label: 'Pending Requests',   value: stats.pendingReturns,    color: 'text-amber-700',     bg: 'group-hover:bg-amber-50' },
+            { label: 'Refunds Processing', value: stats.processingRefunds, color: 'text-indigo-700',    bg: 'group-hover:bg-indigo-50' },
+            { label: 'Completed',          value: stats.completedReturns,  color: 'text-green-700',     bg: 'group-hover:bg-green-50' },
           ].map(s => (
-            <div key={s.label} className="card p-4 text-center">
-              <p className={`text-3xl font-bold ${s.color}`}>{s.value}</p>
+            <div key={s.label} className={`group card p-4 text-center cursor-default hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${s.bg}`}>
+              <p className={`text-3xl font-bold transition-transform duration-200 group-hover:scale-110 ${s.color}`}>{s.value}</p>
               <p className="text-xs text-gray-500 mt-1 font-medium">{s.label}</p>
             </div>
           ))}
@@ -242,8 +242,8 @@ export default function AdminPage() {
                   </tr>
                 )}
                 {filtered.map(row => (
-                  <tr key={row.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                    <td className="px-4 py-3 font-mono font-semibold text-brand-primary whitespace-nowrap">{row.orderNumber}</td>
+                  <tr key={row.id} className="border-b border-gray-100 hover:bg-blue-50/40 hover:shadow-[inset_3px_0_0_#20639B] transition-all duration-150 group">
+                    <td className="px-4 py-3 font-mono font-semibold text-brand-primary whitespace-nowrap group-hover:text-brand-secondary transition-colors duration-150">{row.orderNumber}</td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <p className="font-medium text-gray-800">{row.customerName}</p>
                       <p className="text-xs text-gray-400">{row.customerEmail}</p>
@@ -279,13 +279,13 @@ export default function AdminPage() {
                             <button
                               onClick={() => saveEdit(row.id)}
                               disabled={saving}
-                              className="text-xs bg-brand-secondary text-white px-3 py-1.5 rounded-lg hover:bg-brand-primary transition-colors disabled:opacity-50"
+                              className="text-xs bg-brand-secondary text-white px-3 py-1.5 rounded-lg hover:bg-brand-primary hover:scale-105 active:scale-95 transition-all duration-150 disabled:opacity-50"
                             >
                               {saving ? '…' : 'Save'}
                             </button>
                             <button
                               onClick={() => setEditingId(null)}
-                              className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1.5"
+                              className="text-xs text-gray-500 hover:text-red-500 hover:scale-105 active:scale-95 px-2 py-1.5 transition-all duration-150"
                             >
                               Cancel
                             </button>
@@ -306,8 +306,9 @@ export default function AdminPage() {
                         <td className="px-4 py-3">
                           <button
                             onClick={() => startEdit(row)}
-                            className="text-xs text-brand-secondary hover:text-brand-primary font-semibold underline whitespace-nowrap"
+                            className="text-xs text-brand-secondary hover:text-brand-primary font-semibold whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-md hover:bg-brand-secondary/10 active:bg-brand-secondary/20 transition-all duration-150 group/btn"
                           >
+                            <svg className="w-3 h-3 transition-transform duration-150 group-hover/btn:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                             Edit Status
                           </button>
                         </td>
