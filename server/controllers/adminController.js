@@ -1,6 +1,26 @@
 const db = require('../database/db');
 const emailService = require('../services/emailService');
 
+/**
+ * POST /api/admin/login
+ * Validates the admin token submitted from the login form.
+ * The comparison happens server-side so the expected token is never
+ * shipped inside the client JavaScript bundle.
+ * Returns { success: true } on a match; 401 on mismatch.
+ */
+exports.login = (req, res) => {
+  const { token } = req.body;
+  const expected = process.env.ADMIN_TOKEN || 'northstar-admin-2026';
+
+  if (!token || token !== expected) {
+    return res.status(401).json({ success: false, message: 'Incorrect admin token.' });
+  }
+
+  // Return the validated token so the client can store it for subsequent
+  // authenticated requests via the x-admin-token header.
+  res.json({ success: true, data: { token } });
+};
+
 // GET /api/admin/returns — list all returns with order info
 exports.listReturns = (req, res) => {
   const rows = db.prepare(`

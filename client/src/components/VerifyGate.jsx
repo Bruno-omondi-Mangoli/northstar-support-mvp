@@ -132,10 +132,13 @@ export default function VerifyGate({ defaultOrderNumber = '', onVerified, contex
         </button>
       </form>
 
-      <p className="mt-4 text-xs text-center text-gray-400">
-        Demo emails: <span className="font-mono">jane.doe@example.com</span> (NS1001),{' '}
-        <span className="font-mono">michael.smith@example.com</span> (NS1002)
-      </p>
+      {/* Only show demo credentials when VITE_SHOW_DEMO_HINTS=true (development only) */}
+      {import.meta.env.VITE_SHOW_DEMO_HINTS === 'true' && (
+        <p className="mt-4 text-xs text-center text-gray-400">
+          Demo: <span className="font-mono">jane.doe@example.com</span> (NS1001),{' '}
+          <span className="font-mono">michael.smith@example.com</span> (NS1002)
+        </p>
+      )}
     </div>
   )
 }

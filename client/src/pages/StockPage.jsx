@@ -64,8 +64,20 @@ export default function StockPage() {
       .catch(() => {})
   }, [selectedProductId])
 
+  // All unique colors across every variant of this product.
   const availableColors = [...new Set(allVariants.map(v => v.color).filter(Boolean))]
-  const availableSizes = [...new Set(allVariants.map(v => v.size).filter(Boolean))]
+
+  /**
+   * When a color is selected, restrict the available sizes to only those that exist
+   * for that color — preventing the user from picking an impossible combination.
+   * If no color is selected all sizes are shown.
+   */
+  const availableSizes = [...new Set(
+    allVariants
+      .filter(v => !selectedColor || v.color === selectedColor)
+      .map(v => v.size)
+      .filter(Boolean)
+  )]
 
   const handleCheck = async (e) => {
     e.preventDefault()
@@ -139,7 +151,11 @@ export default function StockPage() {
               <select
                 id="color-select"
                 value={selectedColor}
-                onChange={(e) => setSelectedColor(e.target.value)}
+                onChange={(e) => {
+                  setSelectedColor(e.target.value)
+                  // Reset size selection when color changes so an invalid combination is not sent.
+                  setSelectedSize('')
+                }}
                 className="input-field"
               >
                 <option value="">All colors</option>
@@ -197,8 +213,12 @@ export default function StockPage() {
         <div className="space-y-5">
           <div className="card p-6">
             <div className="flex items-start gap-4 mb-5">
-              <div className="w-12 h-12 bg-brand-secondary/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">
-                🔎
+              {/* Product icon — SVG box rather than emoji for cross-platform consistency */}
+              <div className="w-12 h-12 bg-brand-secondary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg className="w-6 h-6 text-brand-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
+                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
               </div>
               <div>
                 <h2 className="text-xl font-bold text-brand-primary">{stockResult.product.name}</h2>
@@ -256,7 +276,13 @@ export default function StockPage() {
 
       {!stockResult && !checking && !productsLoading && (
         <div className="text-center py-12 px-6 bg-white rounded-xl border border-gray-200">
-          <div className="text-5xl mb-4">🔎</div>
+          {/* Search SVG for the empty state — distinct from the product box icon above */}
+          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
           <h2 className="text-lg font-semibold text-gray-700 mb-2">Check product availability</h2>
           <p className="text-gray-500 text-sm max-w-xs mx-auto">
             Select a product above to check current stock levels. Optionally filter by color or size.

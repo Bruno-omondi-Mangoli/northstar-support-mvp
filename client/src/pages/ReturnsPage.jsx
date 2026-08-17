@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import VerifyGate from '../components/VerifyGate'
 import ReturnStatus from '../components/ReturnStatus'
@@ -6,26 +6,36 @@ import ReturnForm from '../components/ReturnForm'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ErrorMessage from '../components/ErrorMessage'
 
+/**
+ * ReturnsPage — lets customers verify their identity and manage return requests.
+ *
+ * Session persistence: the session token and verified order number are stored in
+ * sessionStorage so the user stays authenticated across page refreshes within the
+ * same browser tab without having to re-enter their credentials.
+ */
 export default function ReturnsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [sessionToken, setSessionToken] = useState('')
-  const [verifiedOrder, setVerifiedOrder] = useState('')
+
+  // Rehydrate from sessionStorage on mount so a page refresh doesn't force re-verification.
+  const [sessionToken, setSessionToken] = useState(() => sessionStorage.getItem('returns_session_token') || '')
+  const [verifiedOrder, setVerifiedOrder] = useState(() => sessionStorage.getItem('returns_verified_order') || '')
   const [returnData, setReturnData] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [showForm, setShowForm] = useState(false)
   const [confirmation, setConfirmation] = useState(null)
 
-  const defaultOrder = searchParams.get('order') || ''
+  const defaultOrder = searchParams.get('order') || verifiedOrder || ''
 
-  const handleVerified = async (orderNumber, token) => {
-    setSessionToken(token)
-    setVerifiedOrder(orderNumber)
+  // On mount, if we already have a session token, automatically reload the return data.
+  useEffect(() => {
+    if (sessionToken && verifiedOrder && !returnData) {
+      fetchReturn(verifiedOrder, sessionToken)
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const fetchReturn = async (orderNumber, token) => {
     setError('')
-    setReturnData(null)
-    setShowForm(false)
-    setConfirmation(null)
-
     setLoading(true)
     try {
       const res = await fetch(`/api/returns/${encodeURIComponent(orderNumber)}`, {
@@ -42,14 +52,30 @@ export default function ReturnsPage() {
     }
   }
 
+  const handleVerified = async (orderNumber, token) => {
+    // Persist to sessionStorage so a page refresh doesn't require re-verification.
+    sessionStorage.setItem('returns_session_token', token)
+    sessionStorage.setItem('returns_verified_order', orderNumber)
+    setSessionToken(token)
+    setVerifiedOrder(orderNumber)
+    setError('')
+    setReturnData(null)
+    setShowForm(false)
+    setConfirmation(null)
+    fetchReturn(orderNumber, token)
+  }
+
   const handleReturnSuccess = (data) => {
     setConfirmation(data)
     setShowForm(false)
-    // Re-fetch to reflect updated status
-    if (sessionToken && verifiedOrder) handleVerified(verifiedOrder, sessionToken)
+    // Re-fetch to reflect updated status without going through the full verify flow.
+    if (sessionToken && verifiedOrder) fetchReturn(verifiedOrder, sessionToken)
   }
 
   const reset = () => {
+    // Clear sessionStorage so a fresh verification is required next time.
+    sessionStorage.removeItem('returns_session_token')
+    sessionStorage.removeItem('returns_verified_order')
     setSessionToken('')
     setVerifiedOrder('')
     setReturnData(null)

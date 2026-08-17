@@ -1,12 +1,30 @@
 import StatusBadge from './StatusBadge'
 import StatusTimeline from './StatusTimeline'
 
+/**
+ * Maps a carrier name to its package-tracking URL.
+ * Returns null for unknown carriers so we gracefully fall back to plain text.
+ */
+function buildTrackingUrl(carrier, trackingNumber) {
+  if (!carrier || !trackingNumber) return null
+  const n = encodeURIComponent(trackingNumber)
+  const c = carrier.toLowerCase()
+  if (c.includes('fedex'))  return `https://www.fedex.com/fedextrack/?trknbr=${n}`
+  if (c.includes('ups'))    return `https://www.ups.com/track?tracknum=${n}`
+  if (c.includes('usps'))   return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${n}`
+  if (c.includes('dhl'))    return `https://www.dhl.com/en/express/tracking.html?AWB=${n}`
+  return null
+}
+
 export default function OrderStatus({ order }) {
   const {
     orderNumber, productName, productSku, quantity,
     totalAmount, status, carrier, trackingNumber,
     estimatedDelivery, orderDate, customerName, timeline
   } = order
+
+  // Build a clickable carrier tracking link when the carrier is recognised.
+  const trackingUrl = buildTrackingUrl(carrier, trackingNumber)
 
   return (
     <div className="card overflow-hidden">
@@ -26,8 +44,12 @@ export default function OrderStatus({ order }) {
         <div className="space-y-5">
           {/* Product */}
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 bg-brand-secondary/10 rounded-lg flex items-center justify-center flex-shrink-0 text-lg">
-              📦
+            <div className="w-10 h-10 bg-brand-secondary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              {/* Box SVG icon — consistent across all OS unlike emoji */}
+              <svg className="w-5 h-5 text-brand-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
             </div>
             <div>
               <p className="text-xs text-gray-500 font-medium uppercase tracking-wide">Product</p>
@@ -53,7 +75,20 @@ export default function OrderStatus({ order }) {
             {trackingNumber && (
               <div>
                 <p className="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">Tracking #</p>
-                <p className="text-sm font-mono font-semibold text-gray-800 break-all">{trackingNumber}</p>
+                {trackingUrl ? (
+                  /* Open carrier tracking in a new tab when the carrier is recognised */
+                  <a
+                    href={trackingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-mono font-semibold text-brand-secondary hover:text-brand-primary hover:underline transition-colors break-all"
+                    aria-label={`Track package with ${carrier}`}
+                  >
+                    {trackingNumber} ↗
+                  </a>
+                ) : (
+                  <p className="text-sm font-mono font-semibold text-gray-800 break-all">{trackingNumber}</p>
+                )}
               </div>
             )}
             <div>

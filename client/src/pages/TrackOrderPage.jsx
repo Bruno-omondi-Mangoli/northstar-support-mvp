@@ -1,27 +1,40 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import VerifyGate from '../components/VerifyGate'
 import OrderStatus from '../components/OrderStatus'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ErrorMessage from '../components/ErrorMessage'
 
+/**
+ * TrackOrderPage — lets customers verify their identity and view live order status.
+ *
+ * Session persistence: the session token and verified order number are stored in
+ * sessionStorage so the user stays authenticated across page refreshes within the
+ * same browser tab without having to re-enter their credentials.
+ */
 export default function TrackOrderPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [sessionToken, setSessionToken] = useState('')
-  const [verifiedOrder, setVerifiedOrder] = useState('')
+
+  // Rehydrate from sessionStorage on mount so a page refresh doesn't force re-verification.
+  const [sessionToken, setSessionToken] = useState(() => sessionStorage.getItem('track_session_token') || '')
+  const [verifiedOrder, setVerifiedOrder] = useState(() => sessionStorage.getItem('track_verified_order') || '')
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const defaultOrder = searchParams.get('order') || ''
+  const defaultOrder = searchParams.get('order') || verifiedOrder || ''
 
-  const handleVerified = async (orderNumber, token) => {
-    setSessionToken(token)
-    setVerifiedOrder(orderNumber)
-    setError('')
-    setOrder(null)
+  // On mount, if we already have a session token (from a previous visit this tab),
+  // automatically reload the order data so the user sees their order straight away.
+  useEffect(() => {
+    if (sessionToken && verifiedOrder && !order) {
+      fetchOrder(verifiedOrder, sessionToken)
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const fetchOrder = async (orderNumber, token) => {
     setLoading(true)
+    setError('')
     try {
       const res = await fetch(`/api/orders/${encodeURIComponent(orderNumber)}`, {
         headers: { 'x-session-token': token }
@@ -37,7 +50,22 @@ export default function TrackOrderPage() {
     }
   }
 
+  const handleVerified = async (orderNumber, token) => {
+    // Persist to sessionStorage so a page refresh doesn't require re-verification.
+    sessionStorage.setItem('track_session_token', token)
+    sessionStorage.setItem('track_verified_order', orderNumber)
+    setSessionToken(token)
+    setVerifiedOrder(orderNumber)
+    setError('')
+    setOrder(null)
+
+    fetchOrder(orderNumber, token)
+  }
+
   const reset = () => {
+    // Clear sessionStorage so a fresh verification is required next time.
+    sessionStorage.removeItem('track_session_token')
+    sessionStorage.removeItem('track_verified_order')
     setSessionToken('')
     setVerifiedOrder('')
     setOrder(null)

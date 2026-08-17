@@ -107,15 +107,19 @@ export default function HelpPage() {
         </div>
       </div>
 
-      {/* Contact */}
-      <div className="bg-brand-primary rounded-xl p-6 text-center text-white">
-        <h2 className="text-lg font-bold mb-2">Still need help?</h2>
-        <p className="text-blue-200 text-sm mb-5">Our support team is available Monday–Friday, 9am–6pm EST.</p>
+      {/*
+        "Still need help?" section — using a lighter tinted card rather than the heavy
+        bg-brand-primary block so it feels like a continuation of the page rather than
+        an abrupt stop.
+      */}
+      <div className="bg-brand-bg border border-brand-primary/20 rounded-xl p-6 text-center">
+        <h2 className="text-lg font-bold text-brand-primary mb-2">Still need help?</h2>
+        <p className="text-gray-500 text-sm mb-5">Our support team is available Monday–Friday, 9am–6pm EST.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="mailto:support@northstar.com" className="btn-accent">
+          <a href="mailto:support@northstar.com" className="btn-primary">
             📧 Email Support
           </a>
-          <a href="tel:1-800-6678788" className="btn-secondary bg-transparent text-white border-white/50 hover:bg-white/10">
+          <a href="tel:+18006678788" className="btn-secondary">
             📞 Call Us
           </a>
         </div>

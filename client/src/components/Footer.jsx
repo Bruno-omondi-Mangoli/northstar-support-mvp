@@ -17,17 +17,26 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wide">Support</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/track-order" className="hover:text-white transition-colors">Track Your Order</Link></li>
-              <li><Link to="/returns" className="hover:text-white transition-colors">Returns & Refunds</Link></li>
-              <li><Link to="/stock" className="hover:text-white transition-colors">Stock Availability</Link></li>
-              <li><Link to="/help" className="hover:text-white transition-colors">Help Center</Link></li>
+                <li><Link to="/track-order" className="hover:text-white transition-colors">Track Your Order</Link></li>
+                <li><Link to="/returns" className="hover:text-white transition-colors">Returns &amp; Refunds</Link></li>
+                <li><Link to="/stock" className="hover:text-white transition-colors">Stock Availability</Link></li>
+                <li><Link to="/help" className="hover:text-white transition-colors">Help Center</Link></li>
             </ul>
           </div>
           <div>
             <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wide">Contact</h3>
+            {/* Email and phone are wrapped in mailto/tel links so mobile users can tap to contact */}
             <ul className="space-y-2 text-sm">
-              <li>📧 support@northstar.com</li>
-              <li>📞 1-800-NORTHSTAR</li>
+              <li>
+                <a href="mailto:support@northstar.com" className="hover:text-white transition-colors">
+                  📧 support@northstar.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+18006678788" className="hover:text-white transition-colors">
+                  📞 1-800-NORTHSTAR
+                </a>
+              </li>
               <li>🕐 Mon–Fri, 9am–6pm EST</li>
             </ul>
           </div>

@@ -1,8 +1,21 @@
-import { Link, NavLink } from 'react-router-dom'
-import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 
+/**
+ * Navbar — sticky top navigation with desktop nav links and a mobile hamburger menu.
+ *
+ * The mobile menu closes automatically whenever the route changes, including when the
+ * user taps the currently-active link. This is achieved by watching useLocation() in
+ * a useEffect rather than relying solely on the onClick handler.
+ */
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const location = useLocation()
+
+  // Close the mobile menu on every route change (covers same-route taps too).
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
 
   const navItems = [
     { to: '/', label: 'Support Home' },

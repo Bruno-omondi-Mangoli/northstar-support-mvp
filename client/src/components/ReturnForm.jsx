@@ -93,7 +93,7 @@ export default function ReturnForm({ orderNumber, productName, sessionToken, onS
             </select>
           </div>
 
-          {/* Details */}
+          {/* Details — textarea with live character counter and colour feedback */}
           <div>
             <label htmlFor="return-details" className="block text-sm font-semibold text-gray-700 mb-1.5">
               Additional details <span className="text-gray-400 font-normal">(optional)</span>
@@ -105,9 +105,25 @@ export default function ReturnForm({ orderNumber, productName, sessionToken, onS
               className="input-field min-h-[100px] resize-y"
               placeholder="Please provide any additional information about your return…"
               maxLength={500}
-              aria-describedby="details-hint"
+              aria-describedby="details-hint details-counter"
             />
-            <p id="details-hint" className="text-xs text-gray-400 mt-1">{details.length}/500 characters</p>
+            {/* Live character counter — turns amber when nearing the limit, red at the cap */}
+            <div className="flex items-center justify-between mt-1">
+              <p id="details-hint" className="text-xs text-gray-400">
+                Additional context helps us process your return faster.
+              </p>
+              <p
+                id="details-counter"
+                aria-live="polite"
+                className={`text-xs font-medium tabular-nums transition-colors ${
+                  details.length >= 500 ? 'text-red-500' :
+                  details.length >= 400 ? 'text-amber-500' :
+                  'text-gray-400'
+                }`}
+              >
+                {details.length}/500
+              </p>
+            </div>
           </div>
 
           {/* Actions */}
